@@ -67,7 +67,7 @@ async function storefrontFetch<T>(query: string, variables?: Record<string, unkn
 
 // Public collection descriptions used by the custom brand pages.
 export async function fetchBrandCollectionDescription(brand: string): Promise<string | null> {
-  const query = `query BrandCollections($query: String!) {
+  const query = `query BrandCollections($query: String!) @inContext(language: VI) {
     collections(first: 30, query: $query) {
       nodes { title handle description }
     }
@@ -166,7 +166,7 @@ export async function fetchAllProducts(): Promise<ShopifyProduct[]> {
 
   while (hasNextPage) {
     const query = `
-      query GetProducts($cursor: String) {
+      query GetProducts($cursor: String) @inContext(language: VI) {
         products(first: 250, after: $cursor) {
           edges {
             node {
@@ -209,7 +209,7 @@ export async function fetchAllProducts(): Promise<ShopifyProduct[]> {
 
 export async function fetchProductByHandle(handle: string): Promise<ShopifyProduct | null> {
   const query = `
-    query GetProduct($handle: String!) {
+    query GetProduct($handle: String!) @inContext(language: VI) {
       product(handle: $handle) {
         id handle title vendor productType descriptionHtml
         images(first: 10) { edges { node { url altText } } }
